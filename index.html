@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akasvayu Hogares · Arquitectura, Reformas y Construcción</title>
+<meta name="description" content="Reformas integrales y construcción de viviendas a medida. Del anteproyecto a las llaves, con presupuesto cerrado y sin sorpresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <span class="loader__line l1">AKASVAYU</span>
+    <span class="loader__line l2">HOGARES</span>
+  </div>
+</div>
+
+<!-- CUSTOM CURSOR (desktop only) -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- HEADER -->
+<header class="header" id="siteHeader">
+  <div class="header__inner">
+    <a href="#inicio" class="brand">
+      <span class="brand__mark">AH</span>
+      <span class="brand__name">Akasvayu <em>Hogares</em></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-link">Inicio</a>
+      <a href="#servicios" class="nav-link">Servicios</a>
+      <a href="#proyectos" class="nav-link">Proyectos</a>
+      <a href="#calculadora" class="nav-link">Calculadora</a>
+      <a href="#nosotros" class="nav-link">Nosotros</a>
+      <a href="#contacto" class="nav-link">Contacte</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="tel:+34900123456" class="header__phone">900 123 456</a>
+      <a href="#contacto" class="btn btn--ghost header__cta">Pide tu presupuesto</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__backdrop" data-close-menu></div>
+  <nav class="mobile-menu__panel" aria-label="Navegación móvil">
+    <span class="mobile-menu__eyebrow">Menú</span>
+    <ul class="mobile-menu__list">
+      <li><a href="#inicio" data-close-menu>Inicio</a></li>
+      <li><a href="#servicios" data-close-menu>Servicios</a></li>
+      <li><a href="#proyectos" data-close-menu>Proyectos</a></li>
+      <li><a href="#calculadora" data-close-menu>Calculadora</a></li>
+      <li><a href="#nosotros" data-close-menu>Nosotros</a></li>
+      <li><a href="#contacto" data-close-menu>Contacte</a></li>
+    </ul>
+    <div class="mobile-menu__footer">
+      <a href="tel:+34900123456">900 123 456</a>
+      <a href="https://wa.me/34900123456" target="_blank" rel="noopener">WhatsApp directo</a>
+    </div>
+  </nav>
+</div>
+
+<a href="#calculadora" class="calc-fab magnetic" aria-label="Ir a la calculadora de presupuesto">
+  <span class="calc-fab__icon" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1.5"/><line x1="8" y1="7.5" x2="16" y2="7.5"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+  </span>
+  <span class="calc-fab__text">Calcula tu presupuesto</span>
+</a>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Vivienda unifamiliar moderna recién construida, con fachada de madera y grandes ventanales" class="hero__img" id="heroImg">
+      <div class="hero__scrim"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow" data-reveal>Arquitectura · Reformas · Construcción</p>
+      <h1 class="hero__title">
+        <span class="hero__word" data-word>Espacios</span>
+        <span class="hero__word" data-word>que se sienten</span>
+        <span class="hero__word hero__word--em" data-word><em>como hogar.</em></span>
+      </h1>
+      <p class="hero__sub" data-reveal>Diseñamos y construimos hogares con una visión clara: estética, funcionalidad y calidad en cada detalle. Un equipo para acompañarte desde la primera idea hasta las llaves.</p>
+      <div class="hero__actions" data-reveal>
+        <a href="#contacto" class="btn btn--primary magnetic">Solicita tu estudio</a>
+        <a href="#servicios" class="btn btn--outline magnetic">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="hero__meta" data-reveal>
+      <div class="hero__meta-item">
+        <span class="hero__meta-label">Cobertura</span>
+        <span class="hero__meta-value">Toda la península</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-label">Teléfono</span>
+        <a href="tel:+34900123456" class="hero__meta-value">900 123 456</a>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-label">Respuesta</span>
+        <span class="hero__meta-value">Menos de 24h laborables</span>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
+      <span>Descubre más</span>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section services" id="servicios">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Servicios</p>
+      <h2 class="section__title title-mask" data-reveal>Todo lo que necesitas,<br>con un único interlocutor</h2>
+      <p class="section__lead" data-reveal>Desde una reforma puntual hasta una construcción completa a medida: elegimos contigo el sistema constructivo que mejor encaja en tu proyecto y tu presupuesto.</p>
+    </div>
+
+    <div class="services__grid">
+      <article class="service-card tilt-card" data-reveal data-stagger="0">
+        <span class="service-card__index">01</span>
+        <h3>Reforma integral</h3>
+        <p>Renovamos tu vivienda de arriba a abajo: distribución, instalaciones y acabados, con presupuesto cerrado desde el primer día.</p>
+        <span class="service-card__tag">A medida · Reformas</span>
+      </article>
+
+      <article class="service-card tilt-card" data-reveal data-stagger="1">
+        <span class="service-card__index">02</span>
+        <h3>Ampliación de cocina y baño</h3>
+        <p>Ampliamos y modernizamos las estancias clave de la casa con un diseño funcional pensado para el día a día.</p>
+        <span class="service-card__tag">A medida · Reformas</span>
+      </article>
+
+      <article class="service-card tilt-card" data-reveal data-stagger="2">
+        <span class="service-card__index">03</span>
+        <h3>Construcción tradicional</h3>
+        <p>Obra de fábrica clásica, con la inercia térmica y la durabilidad de siempre, ejecutada con equipo propio.</p>
+        <span class="service-card__tag">Desde 1.350 €/m² · Construcción</span>
+      </article>
+
+      <article class="service-card tilt-card" data-reveal data-stagger="3">
+        <span class="service-card__index">04</span>
+        <h3>Construcción en hormigón</h3>
+        <p>Sistema de líneas rectas y máxima solidez estructural, ideal para viviendas de diseño contemporáneo.</p>
+        <span class="service-card__tag">Desde 1.450 €/m² · Construcción</span>
+      </article>
+
+      <article class="service-card tilt-card" data-reveal data-stagger="4">
+        <span class="service-card__index">05</span>
+        <h3>Steel-Framing</h3>
+        <p>Estructura ligera de acero galvanizado: plazos de obra más cortos sin renunciar a la calidad final.</p>
+        <span class="service-card__tag">Desde 1.250 €/m² · Construcción</span>
+      </article>
+
+      <article class="service-card tilt-card" data-reveal data-stagger="5">
+        <span class="service-card__index">06</span>
+        <h3>Construcción en madera</h3>
+        <p>Materiales naturales, buen aislamiento y una estética cálida que se integra con el entorno.</p>
+        <span class="service-card__tag">Desde 1.600 €/m² · Construcción</span>
+      </article>
+    </div>
+
+    <div class="services__actions" data-reveal>
+      <a href="#calculadora" class="btn btn--outline magnetic">Calcular presupuesto orientativo</a>
+      <a href="#contacto" class="btn btn--primary magnetic">Pide tu presupuesto</a>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section process" id="proceso">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Cómo trabajamos</p>
+      <h2 class="section__title title-mask" data-reveal>Cinco pasos,<br>un solo interlocutor</h2>
+    </div>
+
+    <ol class="process__list">
+      <li class="process__item" data-reveal data-stagger="0">
+        <span class="process__num">01</span>
+        <div class="process__body">
+          <h3>Primera visita y escucha</h3>
+          <p>Visitamos el terreno o la vivienda actual y escuchamos cómo quieres vivir en ella: necesidades, gustos y presupuesto orientativo.</p>
+        </div>
+      </li>
+      <li class="process__item" data-reveal data-stagger="1">
+        <span class="process__num">02</span>
+        <div class="process__body">
+          <h3>Estudio y diseño</h3>
+          <p>Elaboramos un anteproyecto con planos, memoria de calidades y un presupuesto cerrado, sin partidas ocultas.</p>
+        </div>
+      </li>
+      <li class="process__item" data-reveal data-stagger="2">
+        <span class="process__num">03</span>
+        <div class="process__body">
+          <h3>Firma y planificación</h3>
+          <p>Contrato claro, cronograma detallado por fases y gestión de todos los permisos y licencias necesarios.</p>
+        </div>
+      </li>
+      <li class="process__item" data-reveal data-stagger="3">
+        <span class="process__num">04</span>
+        <div class="process__body">
+          <h3>Ejecución de obra</h3>
+          <p>Equipo propio en obra, visitas de seguimiento semanales y reporte fotográfico del avance en cada fase.</p>
+        </div>
+      </li>
+      <li class="process__item" data-reveal data-stagger="4">
+        <span class="process__num">05</span>
+        <div class="process__body">
+          <h3>Entrega de llaves y postventa</h3>
+          <p>Revisión final conjunta, garantía por escrito y servicio postventa activo el primer año.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- GALERÍA / PROYECTOS -->
+  <section class="section gallery" id="proyectos">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Galería</p>
+      <h2 class="section__title title-mask" data-reveal>Proyectos pensados<br>para vivir</h2>
+      <p class="section__lead" data-reveal>Una muestra de reformas y construcciones que hemos entregado, de norte a sur de la península.</p>
+    </div>
+
+    <div class="gallery__filters" data-reveal role="tablist" aria-label="Filtrar proyectos por tipo">
+      <button type="button" class="gallery__filter is-active" data-filter="all" role="tab" aria-selected="true">Todos <span>06</span></button>
+      <button type="button" class="gallery__filter" data-filter="reforma" role="tab" aria-selected="false">Reformas <span>03</span></button>
+      <button type="button" class="gallery__filter" data-filter="construccion" role="tab" aria-selected="false">Construcción <span>03</span></button>
+    </div>
+
+    <div class="gallery__grid" id="projectsGrid">
+      <figure class="gallery__item" data-reveal data-stagger="0" data-category="reforma">
+        <div class="gallery__frame img-reveal">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Reforma integral de ático con salón abierto a cocina" loading="lazy">
+          <span class="gallery__badge">Reforma</span>
+        </div>
+        <figcaption>
+          <span class="gallery__index">01</span>
+          <h3>Reforma integral de ático</h3>
+          <span>Madrid</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery__item" data-reveal data-stagger="1" data-category="construccion">
+        <div class="gallery__frame img-reveal">
+          <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=900&q=80" alt="Vivienda unifamiliar construida con sistema Steel-Framing" loading="lazy">
+          <span class="gallery__badge">Construcción</span>
+        </div>
+        <figcaption>
+          <span class="gallery__index">02</span>
+          <h3>Unifamiliar Steel-Framing</h3>
+          <span>Zaragoza</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery__item" data-reveal data-stagger="2" data-category="construccion">
+        <div class="gallery__frame img-reveal">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Casa de madera de dos plantas rodeada de bosque" loading="lazy">
+          <span class="gallery__badge">Construcción</span>
+        </div>
+        <figcaption>
+          <span class="gallery__index">03</span>
+          <h3>Casa de madera en el bosque</h3>
+          <span>Asturias</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery__item" data-reveal data-stagger="0" data-category="reforma">
+        <div class="gallery__frame img-reveal">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80" alt="Ampliación y reforma de cocina con isla central" loading="lazy">
+          <span class="gallery__badge">Reforma</span>
+        </div>
+        <figcaption>
+          <span class="gallery__index">04</span>
+          <h3>Ampliación de cocina</h3>
+          <span>Valencia</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery__item" data-reveal data-stagger="1" data-category="construccion">
+        <div class="gallery__frame img-reveal">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80" alt="Vivienda de nueva construcción en hormigón de líneas rectas" loading="lazy">
+          <span class="gallery__badge">Construcción</span>
+        </div>
+        <figcaption>
+          <span class="gallery__index">05</span>
+          <h3>Construcción en hormigón</h3>
+          <span>Sevilla</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gallery__item" data-reveal data-stagger="2" data-category="reforma">
+        <div class="gallery__frame img-reveal">
+          <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80" alt="Reforma de fachada y baño en vivienda tradicional" loading="lazy">
+          <span class="gallery__badge">Reforma</span>
+        </div>
+        <figcaption>
+          <span class="gallery__index">06</span>
+          <h3>Reforma de fachada y baño</h3>
+          <span>Bilbao</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="gallery__empty" id="galleryEmpty" hidden>No hay proyectos de este tipo por ahora — vuelve pronto.</p>
+
+    <div class="services__actions" data-reveal>
+      <a href="#" class="btn btn--outline magnetic">Ver todos los proyectos</a>
+      <a href="#contacto" class="btn btn--primary magnetic">Pide tu presupuesto</a>
+    </div>
+  </section>
+
+  <!-- GALERIA — RESIDENCIAL SANT HIPÒLIT (lightbox) -->
+  <section class="section lb-gallery" id="galeria-sant-hipolit">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Galeria</p>
+      <h2 class="section__title title-mask" data-reveal>Residencial<br>Sant Hipòlit</h2>
+      <p class="section__lead" data-reveal>Imatges del projecte Residencial Sant Hipòlit. Clica qualsevol foto per ampliar-la.</p>
+    </div>
+
+    <div class="lb-gallery__grid" id="lightboxGallery">
+      <button type="button" class="lb-gallery__item img-reveal" data-reveal data-stagger="0" data-full="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80" alt="Residencial Sant Hipòlit — fachada principal" loading="lazy">
+      </button>
+      <button type="button" class="lb-gallery__item img-reveal" data-reveal data-stagger="1" data-full="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=85">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Residencial Sant Hipòlit — salón" loading="lazy">
+      </button>
+      <button type="button" class="lb-gallery__item img-reveal" data-reveal data-stagger="2" data-full="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=80" alt="Residencial Sant Hipòlit — cocina" loading="lazy">
+      </button>
+      <button type="button" class="lb-gallery__item img-reveal" data-reveal data-stagger="0" data-full="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1600&q=85">
+        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=700&q=80" alt="Residencial Sant Hipòlit — dormitorio" loading="lazy">
+      </button>
+      <button type="button" class="lb-gallery__item img-reveal" data-reveal data-stagger="1" data-full="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=85">
+        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=80" alt="Residencial Sant Hipòlit — baño" loading="lazy">
+      </button>
+      <button type="button" class="lb-gallery__item img-reveal" data-reveal data-stagger="2" data-full="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=85">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=700&q=80" alt="Residencial Sant Hipòlit — exterior" loading="lazy">
+      </button>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de imágenes ampliado">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Cerrar visor">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Imagen anterior">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="">
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Imagen siguiente">›</button>
+    <span class="lightbox__count" id="lightboxCount"></span>
+  </div>
+
+  <!-- NOSOTROS / STATS -->
+  <section class="section about" id="nosotros">
+    <div class="about__grid">
+      <div class="about__text" data-reveal>
+        <p class="eyebrow">Sobre nosotros</p>
+        <h2 class="section__title title-mask">18 años construyendo<br>hogares, no solo edificios</h2>
+        <p class="section__lead">Diseñamos y construimos hogares con una visión clara: estética, funcionalidad y calidad en cada detalle. Un equipo propio te acompaña desde la primera visita hasta la entrega de llaves, con un único interlocutor durante todo el proyecto.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__num" data-count="18">0</span>
+            <span class="stat__label">Años de experiencia</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num"><span data-count="140">0</span>+</span>
+            <span class="stat__label">Viviendas entregadas</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num"><span data-count="98">0</span>%</span>
+            <span class="stat__label">Clientes satisfechos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__image img-reveal" data-reveal data-reveal-clip="right">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Equipo de Akasvayu Hogares trabajando en un proyecto de construcción" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ AKASVAYU -->
+  <section class="section why">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Por qué elegirnos</p>
+      <h2 class="section__title title-mask" data-reveal>Lo que nuestros clientes<br>valoran de verdad</h2>
+    </div>
+
+    <div class="why__grid">
+      <article class="why-card" data-reveal data-stagger="0">
+        <span class="why-card__num">01</span>
+        <h3>Presupuesto cerrado</h3>
+        <p>El presupuesto que firmas es el que pagas. Sin partidas ocultas ni sorpresas al final de la obra.</p>
+      </article>
+      <article class="why-card" data-reveal data-stagger="1">
+        <span class="why-card__num">02</span>
+        <h3>Transparencia total</h3>
+        <p>Cada partida —materiales, mano de obra, licencias— queda desglosada y explicada desde el primer día.</p>
+      </article>
+      <article class="why-card" data-reveal data-stagger="2">
+        <span class="why-card__num">03</span>
+        <h3>Cumplimos plazos</h3>
+        <p>Cronograma detallado por fases y entrega de llaves en la fecha pactada, sin retrasos.</p>
+      </article>
+      <article class="why-card" data-reveal data-stagger="3">
+        <span class="why-card__num">04</span>
+        <h3>Equipo propio</h3>
+        <p>Sin subcontratas de última hora: visitas de seguimiento semanales y reporte fotográfico del avance.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section testimonials">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Testimonios</p>
+      <h2 class="section__title title-mask" data-reveal>Historias de clientes,<br>hogares reales</h2>
+    </div>
+
+    <div class="testimonials__grid">
+      <blockquote class="testimonial" data-reveal data-stagger="0">
+        <p>“Nos avisaron de cada cambio antes de que ocurriera. El presupuesto que firmamos fue el que pagamos, sin una sola sorpresa.”</p>
+        <footer><strong>Ana Martínez</strong><span>Valencia</span></footer>
+      </blockquote>
+      <blockquote class="testimonial" data-reveal data-stagger="1">
+        <p>“Llevábamos dos presupuestos de otras empresas que no cuadraban entre sí. Con Akasvayu todo estaba explicado partida por partida.”</p>
+        <footer><strong>Javier Ruiz</strong><span>Zaragoza</span></footer>
+      </blockquote>
+      <blockquote class="testimonial" data-reveal data-stagger="2">
+        <p>“Nos entregaron las llaves el día pactado, sin retrasos. Después de ver otras obras eternas, no dábamos crédito.”</p>
+        <footer><strong>Laura Gómez</strong><span>Sevilla</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="section calculator" id="calculadora">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Calculadora orientativa</p>
+      <h2 class="section__title title-mask" data-reveal>Hazte una primera idea<br>de coste</h2>
+      <p class="section__lead" data-reveal>Ajusta las opciones y verás una estimación en tiempo real. El estudio gratuito te dará la cifra exacta.</p>
+    </div>
+
+    <div class="calc" data-reveal>
+      <div class="calc__controls">
+        <div class="calc__field">
+          <span class="calc__label">Sistema constructivo</span>
+          <div class="calc__pills" id="systemPills" role="radiogroup" aria-label="Sistema constructivo">
+            <button type="button" class="calc__pill is-active" data-price="1350" role="radio" aria-checked="true">Tradicional</button>
+            <button type="button" class="calc__pill" data-price="1450" role="radio" aria-checked="false">Hormigón</button>
+            <button type="button" class="calc__pill" data-price="1250" role="radio" aria-checked="false">Steel-Framing</button>
+            <button type="button" class="calc__pill" data-price="1600" role="radio" aria-checked="false">Madera</button>
+          </div>
+        </div>
+
+        <div class="calc__field">
+          <span class="calc__label">Superficie: <strong id="surfaceValue">150</strong> m²</span>
+          <input type="range" min="60" max="400" step="5" value="150" id="surfaceRange" class="calc__range" aria-label="Superficie en metros cuadrados">
+        </div>
+
+        <label class="calc__check">
+          <input type="checkbox" id="hasLand">
+          <span>Ya dispongo de terreno</span>
+        </label>
+        <label class="calc__check">
+          <input type="checkbox" id="addGarage">
+          <span>Añadir garaje (+18.000 €)</span>
+        </label>
+        <label class="calc__check">
+          <input type="checkbox" id="addPool">
+          <span>Añadir piscina (+25.000 €)</span>
+        </label>
+      </div>
+
+      <div class="calc__result">
+        <span class="calc__result-label">Estimación orientativa</span>
+        <span class="calc__result-value"><span id="estimateValue">202.500</span> €</span>
+        <p class="calc__note">Recuerda presupuestar la parcela por separado.</p>
+        <a href="#contacto" class="btn btn--primary magnetic">Pide tu presupuesto</a>
+      </div>
+    </div>
+    <p class="calc__disclaimer" data-reveal>* Esta calculadora ofrece una estimación orientativa basada en precios medios por m² y no constituye un presupuesto vinculante. El coste final depende de la ubicación, el proyecto concreto y las calidades elegidas; se calcula con precisión en el estudio gratuito.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="section__head">
+      <p class="eyebrow" data-reveal>Preguntas frecuentes</p>
+      <h2 class="section__title title-mask" data-reveal>Todo lo que<br>sueles preguntarnos</h2>
+    </div>
+
+    <div class="faq__list" data-reveal>
+      <details class="faq__item" open>
+        <summary>¿Cuánto tiempo tarda una reforma integral o una construcción desde cero?<span class="faq__icon"></span></summary>
+        <div class="faq__panel"><p>Una reforma integral suele durar entre 6 y 12 semanas según el tamaño de la vivienda. Una construcción nueva, entre 8 y 12 meses desde la firma hasta la entrega de llaves. En el estudio inicial te damos un calendario concreto para tu caso.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary>¿Ofrecéis financiación?<span class="faq__icon"></span></summary>
+        <div class="faq__panel"><p>Sí. Trabajamos con varias entidades financieras especializadas en reforma y autopromoción, y te ayudamos a comparar condiciones sin compromiso durante el estudio inicial.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary>¿En qué zonas trabajáis?<span class="faq__icon"></span></summary>
+        <div class="faq__panel"><p>Actualmente cubrimos toda la península ibérica, con equipos propios en las principales zonas metropolitanas. Cuéntanos dónde está tu proyecto y te confirmamos cobertura en menos de 24 horas.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary>¿Qué garantías tienen las obras?<span class="faq__icon"></span></summary>
+        <div class="faq__panel"><p>Toda obra nueva cuenta con las garantías legales de la Ley de Ordenación de la Edificación (1, 3 y 10 años según el elemento). En reformas, ofrecemos garantía propia de 2 años sobre mano de obra e instalaciones.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary>¿Qué sistema constructivo me conviene?<span class="faq__icon"></span></summary>
+        <div class="faq__panel"><p>Depende del plazo, presupuesto y ubicación del terreno. El Steel-Framing y la madera reducen plazos de obra; el hormigón y la construcción tradicional ofrecen mayor inercia térmica. Te asesoramos sin compromiso según tu caso concreto.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary>¿Qué incluye el presupuesto?<span class="faq__icon"></span></summary>
+        <div class="faq__panel"><p>Materiales, mano de obra, dirección de obra, gestión de permisos y licencias, y seguro decenal cuando aplica. Todo desglosado por partidas, sin sorpresas ni costes ocultos al final de la obra.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="contact__grid">
+
+    <div class="contact__info">
+      <p class="eyebrow">Contacte</p>
+
+      <h2 class="section__title" id="contact-title">Parlem del teu projecte</h2>
+
+      <p class="section__lead">
+        Explica'ns què vols construir o transformar i et prepararem un primer
+        estudi orientatiu, sense compromís. Et respondrem en menys de 24 hores laborables.
+      </p>
+
+      <ul class="contact__trust" aria-label="Avantatges" data-stagger="1">
+        <li>
+          <svg class="contact__trust-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 12.5l5 5L20 6.5"/>
+          </svg>
+          Pressupost clar
+        </li>
+        <li>
+          <svg class="contact__trust-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 12.5l5 5L20 6.5"/>
+          </svg>
+          Sense compromís
+        </li>
+        <li>
+          <svg class="contact__trust-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 12.5l5 5L20 6.5"/>
+          </svg>
+          Resposta &lt; 24 h
+        </li>
+      </ul>
+
+      <div class="contact__cards" data-stagger="2">
+        <a class="contact__card" href="tel:+34900123456">
+          <strong>900 123 456</strong>
+          <span>Trucades de dilluns a divendres</span>
+        </a>
+        <div class="contact__card">
+          <strong>Àmbit d'actuació</strong>
+          <span>Tota la península</span>
+        </div>
+      </div>
+
+      <div class="contact__direct" data-stagger="3">
+        <a href="tel:+34900123456" class="btn btn--outline magnetic">Truca'ns</a>
+        <a href="https://wa.me/34900123456" target="_blank" rel="noopener"
+           class="btn btn--primary magnetic">WhatsApp</a>
+      </div>
+
+      <p class="contact__alt-email" data-stagger="4">
+        O, si ho prefereixes, escriu-nos a
+        <a href="mailto:hogares@akasvayu.com" class="contact__email-link magnetic">
+          hogares@akasvayu.com
+        </a>
+      </p>
+
+      <div class="contact__accent" aria-hidden="true">
+        <span class="contact__accent-num">@</span>
+        <span class="contact__accent-line"></span>
+      </div>
+    </div>
+
+    <div class="contact__form-card" id="contactFormCard">
+      <div class="contact-form__header">
+        <div>
+          <span class="contact-form__step">01 / CONTACTE</span>
+          <h3>Explica'ns què necessites</h3>
+          <p>Et farem unes preguntes breus per entendre millor el teu projecte.</p>
+        </div>
+        <div class="contact-form__badge">
+          <span aria-hidden="true"></span>
+          Resposta en &lt;24 h
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm"
+            action="https://formsubmit.co/hogares@akasvayu.com"
+            method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nova sol·licitud de contacte · Akasvayu Hogares">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off"
+               aria-hidden="true" class="contact-form__honeypot">
+
+        <div class="contact-form__field">
+          <label for="contact-name">Nom i cognoms <span>*</span></label>
+          <div class="contact-form__input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2"/>
+              <path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"/>
+            </svg>
+            <input type="text" id="contact-name" name="name"
+                   placeholder="Ex. Marc García" autocomplete="name" required>
+          </div>
+          <span class="contact-form__error" id="contact-name-error"></span>
+        </div>
+
+        <div class="contact-form__row">
+          <div class="contact-form__field">
+            <label for="contact-email">Correu electrònic <span>*</span></label>
+            <div class="contact-form__input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.7" aria-hidden="true">
+                <rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/>
+                <path d="M4 6.5l8 6.5 8-6.5"/>
+              </svg>
+              <input type="email" id="contact-email" name="email"
+                     placeholder="tu@email.com" autocomplete="email" required>
+            </div>
+            <span class="contact-form__error" id="contact-email-error"></span>
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-phone">Telèfon <small>Opcional</small></label>
+            <div class="contact-form__input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.7" aria-hidden="true">
+                <path d="M7.2 4.2h2.4l1.4 3.6-1.8 1.5a11.4 11.4 0 0 0 5.5 5.5l1.5-1.8 3.6 1.4v2.4c0 1-.8 1.9-1.8 1.8-6.7-.6-12-5.9-12.6-12.6-.1-1 .8-1.8 1.8-1.8z"/>
+              </svg>
+              <input type="tel" id="contact-phone" name="phone"
+                     placeholder="+34 600 000 000" autocomplete="tel">
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-project">Quin tipus de projecte tens?</label>
+          <div class="contact-form__select">
+            <select id="contact-project" name="project_type">
+              <option value="" selected>Selecciona una opció</option>
+              <option value="reforma_integral">Reforma integral</option>
+              <option value="construccio_habitatge">Construcció d'habitatge</option>
+              <option value="ampliacio">Ampliació o redistribució</option>
+              <option value="cuina_bany">Cuina o bany</option>
+              <option value="pressupost">Pressupost orientatiu</option>
+              <option value="altre">Altres</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-message">Explica'ns el teu projecte <span>*</span></label>
+          <div class="contact-form__textarea">
+            <textarea id="contact-message" name="message" rows="5" maxlength="1000"
+                      placeholder="Què vols fer, on és i en quin moment es troba el projecte?"
+                      required></textarea>
+            <span class="contact-form__counter"><span id="messageCounter">0</span>/1000</span>
+          </div>
+          <span class="contact-form__error" id="contact-message-error"></span>
+        </div>
+
+        <label class="contact-form__privacy">
+          <input type="checkbox" name="privacy" required>
+          <span class="contact-form__checkbox" aria-hidden="true"></span>
+          <span>He llegit i accepto la <a href="#" target="_blank" rel="noopener">política de privacitat</a>.</span>
+        </label>
+
+        <button type="submit" class="contact-form__submit" id="formSubmitBtn">
+          <span class="contact-form__submit-content">
+            <span>Enviar sol·licitud</span>
+            <span class="contact-form__submit-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="contact-form__spinner" aria-hidden="true"></span>
+        </button>
+
+        <p class="contact-form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-form__success" id="formSuccess" aria-hidden="true">
+        <div class="contact-form__success-icon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" fill="none">
+            <circle cx="26" cy="26" r="24"/>
+            <path d="M15 27l7 7 15-17"/>
+          </svg>
+        </div>
+        <span class="contact-form__step">SOL·LICITUD ENVIADA</span>
+        <h3>Gràcies per contactar-nos.</h3>
+        <p>Hem rebut correctament la teva sol·licitud. El nostre equip la revisarà i et respondrem en menys de 24 hores laborables.</p>
+        <button type="button" class="btn btn--outline" id="formSuccessReset">
+          Enviar una altra sol·licitud
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top" data-reveal>
+    <div class="footer__brand">
+      <a href="#inicio" class="brand">
+        <span class="brand__mark">AH</span>
+        <span class="brand__name">Akasvayu <em>Hogares</em></span>
+      </a>
+      <p>Arquitectura, reformas y construcción.<br>Diseñamos hogares con intención.</p>
+      <a href="tel:+34900123456">900 123 456</a>
+      <a href="mailto:hola@raizreformas.es"hogares@akasvayu.com</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Enlaces</h4>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Legal</h4>
+      <a href="#">Aviso legal</a>
+      <a href="#">Política de cookies</a>
+      <a href="#">Política de privacidad</a>
+    </div>
+
+    <div class="footer__col footer__map">
+      <h4>Dónde estamos</h4>
+      <iframe
+        src="https://www.google.com/maps/place/Akasvayu+homes/@41.9237345,2.2487321,519m/data=!3m1!1e3!4m15!1m8!3m7!1s0x12a527f08a0d1741:0x9371280d7aae00c9!2sAkasvayu+homes!8m2!3d41.923771!4d2.2490757!10e1!16s%2Fg%2F11yj7tjs0v!3m5!1s0x12a527f08a0d1741:0x9371280d7aae00c9!8m2!3d41.923771!4d2.2490757!16s%2Fg%2F11yj7tjs0v?entry=ttu&g_ep=EgoyMDI2MDgyNC4wIKXMDSoASAFQAw%3D%3D"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Akasvayu Hogares"></iframe>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 Akasvayu Hogares. Todos los derechos reservados.</span>
+    <div class="footer__social">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="LinkedIn">IN</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button type="button" class="to-top" id="toTop" aria-label="Volver arriba">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
