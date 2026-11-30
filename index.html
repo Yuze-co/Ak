@@ -16,7 +16,7 @@
       <span class="toolbar-divider"></span>
       <button class="tool-button" id="clearBtn">⌫ <span>Limpiar</span></button>
       <button class="button button-ghost" id="saveBtn">Guardar</button>
-      <button class="button button-primary" id="exportBtn"><span>↓</span> Exportar SVG</button>
+      <button class="button button-primary" id="exportBtn"><span>↓</span> Exportar PNG</button>
     </div>
   </header>
   <main class="app-shell">
@@ -62,16 +62,11 @@
         <div class="view-tools"><button id="zoomOut" class="icon-button" aria-label="Alejar">−</button><output id="zoomValue">100%</output><button id="zoomIn" class="icon-button" aria-label="Acercar">+</button><button id="zoomReset" class="fit-button">Ajustar</button></div>
       </div>
       <div class="stage-wrap" id="stageWrap">
-        <div class="stage stage-3d" id="stage" role="application" aria-label="Escenario tridimensional. Selecciona y mueve los objetos.">
-          <div class="stage-backdrop" id="stageBackdrop"></div>
-          <div class="stage-curtain curtain-left" id="curtainLeft"></div><div class="stage-curtain curtain-right" id="curtainRight"></div>
-          <div class="stage-topline"></div>
-          <div class="stage-floor" id="stageFloor"></div>
-          <div class="stage-label">ESCENARIO · VISTA 3D</div>
-          <div class="stage-empty" id="emptyHint"><span>✧</span><b>Tu escenario empieza aquí</b><small>Selecciona elementos de la biblioteca para construirlo.</small></div>
+        <div class="stage stage-3d" id="stage" role="application" aria-label="Maqueta tridimensional interactiva. Arrastra para girar la cámara y selecciona objetos para moverlos.">
+          <div class="stage-loading" id="stageLoading">Preparando tu maqueta 3D…</div>
         </div>
       </div>
-      <div class="workspace-bottom"><span><i class="status-dot"></i> Cambios en tiempo real</span><span id="selectionHint">Selecciona un elemento para editarlo</span><span>ESCENARIO · 16:9 · 3D</span></div>
+      <div class="workspace-bottom"><span><i class="status-dot"></i> Cambios en tiempo real</span><span id="selectionHint">Selecciona un elemento para editarlo</span><span>ARRASTRA PARA GIRAR · RUEDA PARA ZOOM</span></div>
     </section>
     <aside class="panel inspector-panel" aria-label="Propiedades del escenario y objeto">
       <div class="panel-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Propiedades</h2></div><span class="settings-icon">☷</span></div>
@@ -95,6 +90,6 @@
     </aside>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
