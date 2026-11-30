@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b2e">
+  <title>Teatro Studio — Diseña tu escenario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Teatro Studio, inicio"><span class="brand-mark">✦</span><span>TEATRO <b>STUDIO</b><small>DISEÑA · CONSTRUYE · REPRESENTA</small></span></a>
+    <div class="top-actions">
+      <button class="tool-button" id="undoBtn" title="Deshacer (Ctrl+Z)" disabled>↶ <span>Deshacer</span></button>
+      <button class="tool-button" id="redoBtn" title="Rehacer (Ctrl+Y)" disabled>↷ <span>Rehacer</span></button>
+      <span class="toolbar-divider"></span>
+      <button class="tool-button" id="clearBtn">⌫ <span>Limpiar</span></button>
+      <button class="button button-ghost" id="saveBtn">Guardar</button>
+      <button class="button button-primary" id="exportBtn"><span>↓</span> Exportar SVG</button>
+    </div>
+  </header>
+  <main class="app-shell">
+    <aside class="panel library-panel" aria-label="Biblioteca de elementos">
+      <div class="panel-heading"><div><p class="eyebrow">BIBLIOTECA</p><h1>Elementos</h1></div><span class="count-pill" id="elementCount">0</span></div>
+      <p class="muted intro">Elige un elemento para añadirlo al escenario. Después podrás moverlo y personalizarlo.</p>
+      <label class="search-box"><span>⌕</span><input id="elementSearch" type="search" placeholder="Buscar elemento…" autocomplete="off"></label>
+      <div id="libraryGroups" class="library-groups">
+        <section class="library-group" data-category="Estructura"><h2>ESTRUCTURA</h2><div class="element-grid">
+          <button class="element-card" data-name="Bloque" data-symbol="▰"><span>▰</span><small>Bloque</small></button>
+          <button class="element-card" data-name="Caja" data-symbol="▣"><span>▣</span><small>Caja 3D</small></button>
+          <button class="element-card" data-name="Pared" data-symbol="▥"><span>▥</span><small>Pared</small></button>
+          <button class="element-card" data-name="Puerta" data-symbol="🚪"><span>🚪</span><small>Puerta</small></button>
+          <button class="element-card" data-name="Ventana" data-symbol="▦"><span>▦</span><small>Ventana</small></button>
+          <button class="element-card" data-name="Escalera" data-symbol="▤"><span>▤</span><small>Escalera</small></button>
+          <button class="element-card" data-name="Columna" data-symbol="▥"><span>▥</span><small>Columna</small></button>
+        </div></section>
+        <section class="library-group" data-category="Mobiliario"><h2>MOBILIARIO</h2><div class="element-grid">
+          <button class="element-card" data-name="Silla" data-symbol="🪑"><span>🪑</span><small>Silla</small></button>
+          <button class="element-card" data-name="Sofá" data-symbol="🛋️"><span>🛋️</span><small>Sofá</small></button>
+          <button class="element-card" data-name="Mesa" data-symbol="▱"><span>▱</span><small>Mesa</small></button>
+          <button class="element-card" data-name="Estantería" data-symbol="▤"><span>▤</span><small>Estantería</small></button>
+        </div></section>
+        <section class="library-group" data-category="Iluminación"><h2>ILUMINACIÓN</h2><div class="element-grid">
+          <button class="element-card" data-name="Foco" data-symbol="✦"><span>✦</span><small>Foco</small></button>
+          <button class="element-card" data-name="Lámpara" data-symbol="💡"><span>💡</span><small>Lámpara</small></button>
+          <button class="element-card" data-name="Destello" data-symbol="✧"><span>✧</span><small>Destello</small></button>
+        </div></section>
+        <section class="library-group" data-category="Decoración"><h2>DECORACIÓN</h2><div class="element-grid">
+          <button class="element-card" data-name="Cortina" data-symbol="▥"><span>▥</span><small>Cortina</small></button>
+          <button class="element-card" data-name="Árbol" data-symbol="🌳"><span>🌳</span><small>Árbol</small></button>
+          <button class="element-card" data-name="Planta" data-symbol="🪴"><span>🪴</span><small>Planta</small></button>
+          <button class="element-card" data-name="Cuadro" data-symbol="▣"><span>▣</span><small>Cuadro</small></button>
+          <button class="element-card" data-name="Nube" data-symbol="☁"><span>☁</span><small>Nube</small></button>
+          <button class="element-card" data-name="Roca" data-symbol="◆"><span>◆</span><small>Roca</small></button>
+        </div></section>
+      </div>
+      <p class="library-tip"><span>✦</span> Consejo: combina varios elementos para crear profundidad en tu decorado.</p>
+    </aside>
+    <section class="workspace" aria-label="Área de diseño">
+      <div class="workspace-top">
+        <div><p class="eyebrow">ÁREA DE TRABAJO</p><h2>Mi escenario <span class="live-dot"></span></h2></div>
+        <div class="view-tools"><button id="zoomOut" class="icon-button" aria-label="Alejar">−</button><output id="zoomValue">100%</output><button id="zoomIn" class="icon-button" aria-label="Acercar">+</button><button id="zoomReset" class="fit-button">Ajustar</button></div>
+      </div>
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage stage-3d" id="stage" role="application" aria-label="Escenario tridimensional. Selecciona y mueve los objetos.">
+          <div class="stage-backdrop" id="stageBackdrop"></div>
+          <div class="stage-curtain curtain-left" id="curtainLeft"></div><div class="stage-curtain curtain-right" id="curtainRight"></div>
+          <div class="stage-topline"></div>
+          <div class="stage-floor" id="stageFloor"></div>
+          <div class="stage-label">ESCENARIO · VISTA 3D</div>
+          <div class="stage-empty" id="emptyHint"><span>✧</span><b>Tu escenario empieza aquí</b><small>Selecciona elementos de la biblioteca para construirlo.</small></div>
+        </div>
+      </div>
+      <div class="workspace-bottom"><span><i class="status-dot"></i> Cambios en tiempo real</span><span id="selectionHint">Selecciona un elemento para editarlo</span><span>ESCENARIO · 16:9 · 3D</span></div>
+    </section>
+    <aside class="panel inspector-panel" aria-label="Propiedades del escenario y objeto">
+      <div class="panel-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Propiedades</h2></div><span class="settings-icon">☷</span></div>
+      <section class="inspector-section"><h3>Aspecto del escenario</h3>
+        <label class="field-label" for="backgroundColor">Color del fondo</label><div class="color-field"><input type="color" id="backgroundColor" value="#d9e5ed"><output>#D9E5ED</output></div>
+        <label class="field-label" for="floorColor">Color del suelo</label><div class="color-field"><input type="color" id="floorColor" value="#75513e"><output>#75513E</output></div>
+        <label class="field-label" for="curtainColor">Color de las cortinas</label><div class="color-field"><input type="color" id="curtainColor" value="#762e45"><output>#762E45</output></div>
+        <label class="toggle-row"><span><b>Mostrar cuadrícula</b><small>Ayuda a colocar los objetos</small></span><input type="checkbox" id="gridToggle" checked><i></i></label>
+      </section>
+      <section class="inspector-section selected-section"><div class="section-title-row"><h3>Elemento seleccionado</h3><span class="selection-badge" id="selectedBadge">NINGUNO</span></div>
+        <div id="noSelection" class="no-selection"><span>↖</span><p>Selecciona un objeto del escenario para editar sus propiedades.</p></div>
+        <div id="objectControls" hidden>
+          <label class="field-label" for="objectSize">Tamaño <output id="sizeOutput">72 px</output></label><input class="range-input" type="range" id="objectSize" min="32" max="180" value="72">
+          <label class="field-label" for="objectTint">Color del elemento</label><div class="color-field"><input type="color" id="objectTint" value="#ffffff"><output>#FFFFFF</output></div>
+          <label class="field-label" for="objectRotation">Rotación <output id="rotationOutput">0°</output></label><input class="range-input" type="range" id="objectRotation" min="-180" max="180" value="0">
+          <div class="object-actions"><button id="duplicateBtn" class="button button-ghost">＋ Duplicar</button><button id="deleteBtn" class="button button-delete">Eliminar</button></div>
+          <div class="layer-actions"><button id="frontBtn">Traer al frente</button><button id="backBtn">Enviar atrás</button></div>
+        </div>
+      </section>
+      <div class="inspector-foot"><span>TEATRO STUDIO</span><span>VERSIÓN 2.0 · 3D</span></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
