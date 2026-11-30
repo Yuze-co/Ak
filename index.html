@@ -19,6 +19,7 @@
       <button class="button button-primary" id="exportBtn"><span>↓</span> Exportar SVG</button>
     </div>
   </header>
+
   <main class="app-shell">
     <aside class="panel library-panel" aria-label="Biblioteca de elementos">
       <div class="panel-heading"><div><p class="eyebrow">BIBLIOTECA</p><h1>Elementos</h1></div><span class="count-pill" id="elementCount">0</span></div>
@@ -27,7 +28,6 @@
       <div id="libraryGroups" class="library-groups">
         <section class="library-group" data-category="Estructura"><h2>ESTRUCTURA</h2><div class="element-grid">
           <button class="element-card" data-name="Bloque" data-symbol="▰"><span>▰</span><small>Bloque</small></button>
-          <button class="element-card" data-name="Caja" data-symbol="▣"><span>▣</span><small>Caja 3D</small></button>
           <button class="element-card" data-name="Pared" data-symbol="▥"><span>▥</span><small>Pared</small></button>
           <button class="element-card" data-name="Puerta" data-symbol="🚪"><span>🚪</span><small>Puerta</small></button>
           <button class="element-card" data-name="Ventana" data-symbol="▦"><span>▦</span><small>Ventana</small></button>
@@ -56,23 +56,25 @@
       </div>
       <p class="library-tip"><span>✦</span> Consejo: combina varios elementos para crear profundidad en tu decorado.</p>
     </aside>
+
     <section class="workspace" aria-label="Área de diseño">
       <div class="workspace-top">
         <div><p class="eyebrow">ÁREA DE TRABAJO</p><h2>Mi escenario <span class="live-dot"></span></h2></div>
         <div class="view-tools"><button id="zoomOut" class="icon-button" aria-label="Alejar">−</button><output id="zoomValue">100%</output><button id="zoomIn" class="icon-button" aria-label="Acercar">+</button><button id="zoomReset" class="fit-button">Ajustar</button></div>
       </div>
       <div class="stage-wrap" id="stageWrap">
-        <div class="stage stage-3d" id="stage" role="application" aria-label="Escenario tridimensional. Selecciona y mueve los objetos.">
+        <div class="stage" id="stage" role="application" aria-label="Escenario. Selecciona y mueve los objetos.">
           <div class="stage-backdrop" id="stageBackdrop"></div>
           <div class="stage-curtain curtain-left" id="curtainLeft"></div><div class="stage-curtain curtain-right" id="curtainRight"></div>
           <div class="stage-topline"></div>
           <div class="stage-floor" id="stageFloor"></div>
-          <div class="stage-label">ESCENARIO · VISTA 3D</div>
+          <div class="stage-label">ESCENARIO</div>
           <div class="stage-empty" id="emptyHint"><span>✧</span><b>Tu escenario empieza aquí</b><small>Selecciona elementos de la biblioteca para construirlo.</small></div>
         </div>
       </div>
-      <div class="workspace-bottom"><span><i class="status-dot"></i> Cambios en tiempo real</span><span id="selectionHint">Selecciona un elemento para editarlo</span><span>ESCENARIO · 16:9 · 3D</span></div>
+      <div class="workspace-bottom"><span><i class="status-dot"></i> Cambios en tiempo real</span><span id="selectionHint">Selecciona un elemento para editarlo</span><span>ESCENARIO · 16:9</span></div>
     </section>
+
     <aside class="panel inspector-panel" aria-label="Propiedades del escenario y objeto">
       <div class="panel-heading"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Propiedades</h2></div><span class="settings-icon">☷</span></div>
       <section class="inspector-section"><h3>Aspecto del escenario</h3>
@@ -91,7 +93,7 @@
           <div class="layer-actions"><button id="frontBtn">Traer al frente</button><button id="backBtn">Enviar atrás</button></div>
         </div>
       </section>
-      <div class="inspector-foot"><span>TEATRO STUDIO</span><span>VERSIÓN 2.0 · 3D</span></div>
+      <div class="inspector-foot"><span>TEATRO STUDIO</span><span>VERSIÓN 1.0</span></div>
     </aside>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
